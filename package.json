@@ -1,0 +1,26 @@
+{
+  "name": "voidkey",
+  "version": "1.0.0",
+  "description": "Локальный настольный генератор паролей для Windows",
+  "main": "main.js",
+  "author": "VOIDKEY",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --check main.js && node --check preload.js && node --check app.js",
+    "build": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^37.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "local.voidkey.app",
+    "productName": "VOIDKEY",
+    "files": ["index.html", "styles.css", "app.js", "main.js", "preload.js"],
+    "directories": { "output": "dist" },
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "artifactName": "VOIDKEY-Setup-${version}-${arch}.${ext}" },
+    "portable": { "artifactName": "VOIDKEY-Portable-${version}-${arch}.${ext}" }
+  }
+}

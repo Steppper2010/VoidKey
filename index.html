@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d10">
+  <title>VOIDKEY — генератор паролей</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="VOIDKEY — главная">
+      <span class="brand-mark">V//K</span>
+      <span><b>VOIDKEY</b><small>PRIVATE PASSWORDS</small></span>
+    </a>
+    <div class="privacy"><span class="pulse"></span> Все данные остаются на устройстве</div>
+    <div class="window-controls" aria-label="Управление окном">
+      <button id="minimizeButton" aria-label="Свернуть">—</button>
+      <button id="maximizeButton" aria-label="Развернуть">□</button>
+      <button id="closeButton" class="close" aria-label="Закрыть">×</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ЛОКАЛЬНЫЙ ГЕНЕРАТОР</p>
+        <h1>Надёжный пароль<br><em>за секунду.</em></h1>
+      </div>
+      <p class="intro">Создавайте стойкие пароли локально. Без серверов, аккаунтов и передачи данных.</p>
+    </section>
+
+    <nav class="mode-tabs" aria-label="Режим генерации">
+      <button class="mode active" data-mode="password">Пароль</button>
+      <button class="mode" data-mode="phrase">Фраза</button>
+      <button class="mode" data-mode="pin">PIN-код</button>
+    </nav>
+
+    <div class="workspace">
+      <section class="generator panel">
+        <div class="panel-label">Ваш пароль <span id="resultMeta">128 бит энтропии</span></div>
+        <div class="output-wrap">
+          <input id="passwordOutput" readonly spellcheck="false" aria-label="Сгенерированный пароль">
+          <button id="copyButton" class="copy-button"><span>Копировать</span><b>⧉</b></button>
+        </div>
+        <div class="strength-row">
+          <div class="strength-track"><i id="strengthBar"></i></div>
+          <span id="strengthText">МАКСИМАЛЬНАЯ СТОЙКОСТЬ</span>
+        </div>
+
+        <div id="passwordControls" class="controls-view">
+          <div class="control full">
+            <div class="control-title"><label for="length">ДЛИНА ПАРОЛЯ</label><output id="lengthValue">24</output></div>
+            <input type="range" id="length" min="4" max="128" value="24">
+            <div class="range-marks"><span>4</span><span>32</span><span>64</span><span>96</span><span>128</span></div>
+          </div>
+          <div class="charset-grid">
+            <label class="check-card"><input type="checkbox" id="lowercase" checked><i></i><span><b>СТРОЧНЫЕ</b><small>a — z</small></span></label>
+            <label class="check-card"><input type="checkbox" id="uppercase" checked><i></i><span><b>ЗАГЛАВНЫЕ</b><small>A — Z</small></span></label>
+            <label class="check-card"><input type="checkbox" id="numbers" checked><i></i><span><b>ЦИФРЫ</b><small>0 — 9</small></span></label>
+            <label class="check-card"><input type="checkbox" id="symbols" checked><i></i><span><b>СИМВОЛЫ</b><small>! @ # $</small></span></label>
+          </div>
+          <div class="advanced">
+            <button id="advancedToggle" class="text-button">+ РАСШИРЕННЫЕ НАСТРОЙКИ</button>
+            <div id="advancedContent" hidden>
+              <label class="field"><span>ИСКЛЮЧИТЬ СИМВОЛЫ</span><input id="exclude" placeholder="Например: 0OIl1"></label>
+              <label class="field"><span>СВОИ СИМВОЛЫ</span><input id="custom" placeholder="Добавить в набор"></label>
+              <label class="switch-row"><span><b>В каждой группе минимум 1 символ</b><small>Исключает результат без цифр или спецсимволов</small></span><input type="checkbox" id="requireEach" checked><i></i></label>
+              <label class="switch-row"><span><b>Без повторяющихся символов</b><small>Каждый символ встречается только один раз</small></span><input type="checkbox" id="unique"><i></i></label>
+              <label class="switch-row"><span><b>Исключить похожие символы</b><small>Убирает 0, O, o, I, l, 1 и |</small></span><input type="checkbox" id="ambiguous"><i></i></label>
+            </div>
+          </div>
+        </div>
+
+        <div id="phraseControls" class="controls-view" hidden>
+          <div class="control full">
+            <div class="control-title"><label for="wordCount">КОЛИЧЕСТВО СЛОВ</label><output id="wordCountValue">5</output></div>
+            <input type="range" id="wordCount" min="3" max="10" value="5">
+          </div>
+          <div class="two-fields">
+            <label class="field"><span>РАЗДЕЛИТЕЛЬ</span><select id="separator"><option value="-">Дефис —</option><option value=".">Точка .</option><option value="_">Подчёркивание _</option><option value=" ">Пробел</option></select></label>
+            <label class="field"><span>РЕГИСТР</span><select id="wordCase"><option value="lower">строчные</option><option value="title">С Заглавной</option><option value="random">Случайный</option></select></label>
+          </div>
+          <label class="switch-row"><span><b>Добавить число</b><small>Случайное число в конце фразы</small></span><input type="checkbox" id="phraseNumber" checked><i></i></label>
+        </div>
+
+        <div id="pinControls" class="controls-view" hidden>
+          <div class="control full">
+            <div class="control-title"><label for="pinLength">ДЛИНА PIN-КОДА</label><output id="pinLengthValue">6</output></div>
+            <input type="range" id="pinLength" min="4" max="16" value="6">
+          </div>
+          <label class="switch-row"><span><b>Не начинать с нуля</b><small>Первой цифрой будет 1–9</small></span><input type="checkbox" id="noLeadingZero" checked><i></i></label>
+          <label class="switch-row"><span><b>Без повторов</b><small>Соседние цифры не повторяются</small></span><input type="checkbox" id="noPinRepeats"><i></i></label>
+        </div>
+
+        <div class="action-row">
+          <label class="count"><span>КОЛ-ВО</span><select id="batchCount"><option>1</option><option>3</option><option>5</option><option>10</option></select></label>
+          <button id="generateButton" class="generate-button"><span>Создать новый пароль</span><b>↻</b></button>
+        </div>
+        <div id="batchResults" class="batch-results" hidden></div>
+      </section>
+
+      <aside>
+        <section class="panel side-panel">
+          <div class="panel-label">БЫСТРЫЕ ПРЕСЕТЫ</div>
+          <div id="presets" class="presets">
+            <button data-preset="standard"><span><b>СТАНДАРТНЫЙ</b><small>16 знаков · все символы</small></span><i>→</i></button>
+            <button data-preset="maximum"><span><b>МАКСИМУМ</b><small>64 знака · высокая энтропия</small></span><i>→</i></button>
+            <button data-preset="memorable"><span><b>ЗАПОМИНАЕМЫЙ</b><small>5 слов · удобно вводить</small></span><i>→</i></button>
+            <button data-preset="pin"><span><b>PIN-КОД</b><small>6 цифр · без первого нуля</small></span><i>→</i></button>
+          </div>
+          <button id="savePreset" class="outline-button">+ СОХРАНИТЬ ТЕКУЩИЙ ПРЕСЕТ</button>
+          <div id="customPresets"></div>
+        </section>
+
+        <section class="panel side-panel history-panel">
+          <div class="panel-label">ЛОКАЛЬНАЯ ИСТОРИЯ <button id="clearHistory">ОЧИСТИТЬ</button></div>
+          <div id="history" class="history"><p class="empty">История пока пуста</p></div>
+          <p class="local-note">⌁ Данные хранятся только на этом устройстве</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status">СКОПИРОВАНО В БУФЕР</div>
+  <script src="app.js"></script>
+</body>
+</html>
